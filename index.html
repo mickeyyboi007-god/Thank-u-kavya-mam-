@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little Surprise For You Mam ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff9ecb;--blush:#fff0f6;--blue:#6cc0dc;--teal:#2a7c99;--ink:#1d1a22}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Caveat,"Comic Sans MS",cursive;color:var(--ink);min-height:100vh;overflow-x:hidden;
+ background:radial-gradient(#ffc9e0 1.5px,transparent 2px) 0 0/34px 34px,linear-gradient(160deg,#fff,var(--blush) 60%,#eaf8fd)}
+.screen{display:none;position:relative;z-index:1;min-height:100vh;min-height:100svh;flex-direction:column;align-items:center;justify-content:center;padding:20px 12px;text-align:center}
+.screen.on{display:flex;animation:fade .7s both}
+h1,h2{font-size:clamp(2rem,7vw,3.2rem);color:var(--teal);line-height:1.15;margin:8px 0 18px}
+button{white-space:nowrap;font:700 1.45rem Caveat,cursive;border:3px solid #fff;border-radius:40px;padding:8px 28px;cursor:pointer;background:var(--pink);color:#4a1430;box-shadow:0 5px 0 #e875aa}
+button:hover{filter:brightness(1.06)}button:active{transform:translateY(4px);box-shadow:0 1px 0 #e875aa}
+button:focus-visible{outline:3px dashed var(--teal);outline-offset:3px}
+
+.bunny{width:min(240px,62vw);overflow:visible}
+.mini .bunny{width:100%;display:block}
+.hopin{animation:hopin 1.4s cubic-bezier(.3,.7,.4,1) both}
+.bob{animation:bob 1.8s 1.4s ease-in-out infinite}
+.hopaway{animation:hopaway 1s ease-in both}
+.ear{transform-box:fill-box;transform-origin:50% 100%;animation:ear 3s ease-in-out infinite}
+.ear+.ear{animation-delay:.4s}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 3.5s infinite}
+.held{animation:pop .6s 1.3s both;transform-box:fill-box;transform-origin:center}
+
+#float{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#float span{position:absolute;bottom:-40px;animation:rise linear forwards}
+
+#envelope{perspective:700px}
+.env{position:relative;width:min(300px,80vw);height:190px;margin-top:90px;background:#ffc3dd;border-radius:10px;animation:pop .6s both}
+.flap{position:absolute;inset:0 0 auto;height:105px;background:var(--pink);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:3;animation:flap .8s .5s forwards}
+.paper{position:absolute;left:8%;right:8%;top:15px;height:160px;background:#fff;border:4px solid var(--blue);border-radius:6px;font-size:2rem;padding-top:14px;color:var(--teal);z-index:1;animation:out 1s 1.2s forwards}
+.pocket{position:absolute;inset:0;background:#ffd6e8;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2;border-radius:10px}
+
+#letter{justify-content:flex-start;padding-bottom:12px}
+.book{width:100%;max-width:660px;perspective:1600px;margin-top:24px}
+#card{position:relative;background:#fff;border:14px solid var(--blue);border-bottom-width:28px;padding:44px 34px 24px;transform-origin:left center;box-shadow:0 14px 34px #2a7c992b;min-height:470px;animation:up 1s both}
+#card.turnOut{animation:turnOut .45s ease-in forwards}
+#card.turnIn{animation:turnIn .55s ease-out both}
+.rings{position:absolute;top:-34px;left:0;right:0;display:flex;justify-content:space-around}
+.rings i{width:min(28px,5.5vw);height:58px;border:7px solid var(--pink);border-bottom:0;border-radius:20px 20px 0 0;position:relative}
+.rings i:after{content:"";position:absolute;right:-9px;bottom:-9px;width:14px;height:14px;border-radius:50%;background:var(--teal)}
+.title{font-size:clamp(2.5rem,10vw,4.2rem);line-height:1.1;min-height:1.2em;margin:4px 0 12px}
+.title b{color:var(--teal)}.title em{color:var(--pink);font-style:normal}
+#text{font-size:clamp(1.3rem,4.6vw,1.75rem);font-weight:700;line-height:1.5}
+#text p{opacity:0;margin-bottom:.35em}
+#text p.gap{margin-bottom:1.3em}
+#text p.show{animation:soft 1s both}
+.deco{position:absolute;pointer-events:none}
+.rainbow{width:90px;left:-12px;top:8px}
+.bee{width:54px;animation:bob 2.6s ease-in-out infinite}
+.stars{left:-6px;bottom:-18px;width:74px}
+.scrib{right:2px;bottom:-12px;width:58px}
+.nav{display:flex;gap:14px;align-items:center;justify-content:center;margin-top:30px;width:100%;max-width:660px}
+.mini{width:70px;margin-left:auto;animation:hop 4s infinite;flex:none}
+.spacer{width:70px;margin-right:auto;flex:none}
+#page{font-size:1.3rem;color:var(--teal);margin-top:10px}
+
+@media(max-width:520px){#card{border-width:8px 8px 18px;padding:44px 16px 20px}.rainbow{width:58px;left:-8px}.bee{width:32px}.stars,.scrib{width:42px}.title{padding-left:24px}.spacer{display:none}.mini{width:44px}.nav{gap:6px}button{font-size:1.15rem;padding:7px 14px}}
+@keyframes fade{from{opacity:0}}
+@keyframes soft{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(80px)}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+@keyframes hopin{0%{transform:translateY(80vh)}45%{transform:translateY(-60px)}65%{transform:translateY(0) scale(1.08,.9)}82%{transform:translateY(-25px)}100%{transform:none}}
+@keyframes hopaway{25%{transform:scale(1.1,.85)}55%{transform:translateY(-80px)}100%{transform:translate(70vw,-40vh) rotate(20deg);opacity:0}}
+@keyframes bob{50%{transform:translateY(-9px)}}
+@keyframes hop{0%,75%,100%{transform:none}82%{transform:translateY(-26px)}89%{transform:none}94%{transform:translateY(-10px)}}
+@keyframes ear{0%,70%,100%{transform:none}80%{transform:rotate(9deg)}90%{transform:rotate(-6deg)}}
+@keyframes blink{0%,93%,100%{transform:none}96%{transform:scaleY(.1)}}
+@keyframes rise{to{transform:translateY(-115vh) rotate(30deg);opacity:0}}
+@keyframes flap{to{transform:rotateX(180deg);z-index:0}}
+@keyframes out{to{transform:translateY(-105px)}}
+@keyframes turnOut{to{transform:rotateY(-90deg);opacity:.2}}
+@keyframes turnIn{from{transform:rotateY(70deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#float,.deco.bee{display:none}.mini,.bob{animation:none}}
+</style>
+</head>
+<body>
+<div id="float" aria-hidden="true"></div>
+
+<section id="intro" class="screen on">
+ <div id="introBunny"></div>
+ <h1>A Little Surprise For You Mam ❤️</h1>
+ <button id="open">Open Your Surprise</button>
+</section>
+
+<section id="envelope" class="screen">
+ <div class="env"><div class="paper">For you, Mam ❤️</div><div class="pocket"></div><div class="flap"></div></div>
+</section>
+
+<section id="letter" class="screen">
+ <div class="book"><div id="card">
+  <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <svg class="deco rainbow" viewBox="0 0 100 70" fill="none" stroke-width="7" stroke-linecap="round"><path stroke="#e4584a" d="M5 68C10 30 45 5 95 12"/><path stroke="#f7d65a" d="M17 68C22 38 50 18 93 24"/><path stroke="#6cc0dc" d="M29 68C34 48 56 32 90 36"/><path stroke="#8fe3c8" d="M41 68C45 55 62 46 86 48"/></svg>
+  <div class="deco" style="right:-14px;top:42%"><svg class="bee" viewBox="0 0 60 60"><use href="#bee"/></svg></div>
+  <div class="deco" style="left:-14px;top:56%"><svg class="bee" viewBox="0 0 60 60"><use href="#bee"/></svg></div>
+  <div class="title" id="title" aria-label="Thank You mam"></div>
+  <div id="text" aria-live="polite"></div>
+  <svg class="deco stars" viewBox="0 0 80 90"><path fill="#6cc0dc" d="M48 0l7 20 22 2-17 14 6 22-18-12-19 12 6-22-16-14 22-2z"/><path fill="#ff9ecb" d="M50 52l5 12 13 1-10 9 3 14-11-7-12 7 3-14-10-9 14-1z"/><path fill="#8fe3c8" d="M14 40l4 10 11 1-8 7 2 11-9-6-10 6 3-11-7-7 10-1z"/></svg>
+  <svg class="deco scrib" viewBox="0 0 60 60"><path fill="#e4584a" stroke="#7d3a70" stroke-width="2" d="M30 55C-12 28 8-6 30 14 52-6 72 28 30 55Z"/></svg>
+ </div></div>
+ <div id="page"></div>
+ <div class="nav">
+  <span class="spacer"></span>
+  <button id="back">← Back</button>
+  <button id="next">Next →</button>
+  <div class="mini" id="mini"></div>
+ </div>
+</section>
+
+<section id="end" class="screen">
+ <div id="endBunny"></div>
+ <h2>Thank You For Being My Favourite Teacher, Mam ❤️</h2>
+ <button id="replay">Replay My Surprise</button>
+</section>
+
+<svg width="0" height="0" style="position:absolute"><symbol id="bee" viewBox="0 0 60 60"><g fill="#6cc0dc"><ellipse cx="17" cy="16" rx="8" ry="15" transform="rotate(-35 17 16)"/><ellipse cx="43" cy="16" rx="8" ry="15" transform="rotate(35 43 16)"/></g><ellipse cx="30" cy="36" rx="17" ry="20" fill="#f7d65a"/><path d="M14 37h32M16 46h28" stroke="#333" stroke-width="5"/><circle cx="24" cy="27" r="2.5"/><circle cx="36" cy="27" r="2.5"/></symbol></svg>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// Exact wording from the letter. A trailing "|" marks a paragraph gap.
+const PAGES = [
+ ["I dont know whether you like this letter but i just wanna", "say", "thank you i know mam our class is a nightmare for you|",
+  "But even though u kept a smile always while teaching to our", "class", "everytime we wave, we talk  the smile remains all time."],
+ ["mam, before Coming to class no other faculty knows that", "even though my friends dont know that im a professional editor", "the first person  i have shared this thing is", "you mam ❤️"],
+ ["i still remember on 5 December 09.47 AM", "u asked about my editing", "the reason is stopped my editing due to an heartbreak", "i tried to start but i cant",
+  "with your question  i started again", "and this is my first website to you mam", "thanks mam for motivattng me", "you will be always my favourite ❤️❤️", "Thank You mam"]
+];
+
+function bunny(item) {
+ const held = item === "envelope"
+  ? '<g class="held"><rect x="72" y="178" width="56" height="38" rx="4" fill="#fff" stroke="#6cc0dc" stroke-width="3"/><path d="M73 180l27 21 27-21" fill="none" stroke="#6cc0dc" stroke-width="3"/><circle cx="100" cy="201" r="5" fill="#ff6fae"/></g>'
+  : item === "heart"
+  ? '<g class="held"><path d="M100 220C55 192 77 160 100 179c23-19 45 13 0 41Z" fill="#ff6fae"/></g>' : '';
+ const paws = item ? '<g fill="#fff" stroke="#d9b8c8" stroke-width="3"><ellipse cx="72" cy="196" rx="13" ry="10"/><ellipse cx="128" cy="196" rx="13" ry="10"/></g>' : '';
+ return `<svg class="bunny" viewBox="0 0 200 260" aria-label="bunny"><g fill="#fff" stroke="#d9b8c8" stroke-width="3">
+ <g class="ear"><ellipse cx="72" cy="52" rx="18" ry="48"/><ellipse cx="72" cy="54" rx="8" ry="34" fill="#ffc3dd" stroke="none"/></g>
+ <g class="ear"><ellipse cx="128" cy="52" rx="18" ry="48"/><ellipse cx="128" cy="54" rx="8" ry="34" fill="#ffc3dd" stroke="none"/></g>
+ <ellipse cx="100" cy="196" rx="55" ry="50"/><ellipse cx="68" cy="243" rx="28" ry="13"/><ellipse cx="132" cy="243" rx="28" ry="13"/><ellipse cx="100" cy="126" rx="62" ry="52"/></g>
+ <g fill="#332a35"><ellipse class="eye" cx="78" cy="120" rx="6" ry="9"/><ellipse class="eye" cx="122" cy="120" rx="6" ry="9"/></g>
+ <g fill="#ffb3d1"><ellipse cx="60" cy="140" rx="11" ry="7"/><ellipse cx="140" cy="140" rx="11" ry="7"/><ellipse cx="100" cy="136" rx="7" ry="5"/></g>
+ <path d="M88 146q6 8 12 0q6 8 12 0" fill="none" stroke="#332a35" stroke-width="2.5"/>${held}${paws}</svg>`;
+}
+
+let page = 0, busy = false, typed = false, timers = [];
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+function show(id) {
+ document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id));
+ scrollTo(0, 0);
+}
+
+function start() {
+ timers.forEach(clearTimeout); timers = [];
+ page = 0; busy = false; typed = false;
+ $("introBunny").innerHTML = `<div class="hopin"><div class="bob">${bunny("envelope")}</div></div>`;
+ $("endBunny").innerHTML = ""; $("title").innerHTML = ""; $("text").innerHTML = "";
+ $("card").className = "";
+ $("open").disabled = false;
+ show("intro");
+}
+
+function typeTitle(done) {
+ const full = "Thank You mam";
+ let n = 0;
+ (function step() {
+  n++;
+  $("title").innerHTML = `<b>${full.slice(0, Math.min(n, 6))}</b><em>${full.slice(6, n)}</em>`;
+  if (n < full.length) later(step, 130); else done();
+ })();
+}
+
+function render() {
+ $("text").innerHTML = PAGES[page].map(l =>
+  `<p class="${l.endsWith("|") ? "gap" : ""}">${l.replace("|", "")}</p>`).join("");
+ $("back").style.visibility = page ? "visible" : "hidden";
+ $("next").textContent = page < PAGES.length - 1 ? "Next →" : "One last surprise →";
+ $("page").textContent = `${page + 1} of ${PAGES.length}`;
+ const reveal = () => [...$("text").children].forEach((p, i) => later(() => p.classList.add("show"), i * 650));
+ if (typed) reveal();
+ else typeTitle(() => { typed = true; reveal(); });
+}
+
+function turn(step) {
+ if (busy) return;
+ busy = true;
+ $("card").className = "turnOut";
+ later(() => {
+  timers.forEach(clearTimeout); timers = [];
+  typed = true;
+  $("title").innerHTML = "<b>Thank </b><em>You mam</em>";
+  if (page + step >= PAGES.length) {
+   $("endBunny").innerHTML = `<div class="hopin"><div class="bob">${bunny("heart")}</div></div>`;
+   show("end"); busy = false; return;
+  }
+  page += step;
+  render(); scrollTo(0, 0);
+  $("card").className = "turnIn";
+  later(() => busy = false, 550);
+ }, 450);
+}
+
+$("open").onclick = () => {
+ $("open").disabled = true;
+ $("introBunny").firstElementChild.className = "hopaway";
+ later(() => show("envelope"), 1000);
+ later(() => { show("letter"); $("card").className = ""; render(); }, 3600);
+};
+$("next").onclick = () => turn(1);
+$("back").onclick = () => { if (page > 0) turn(-1); };
+$("replay").onclick = start;
+$("mini").innerHTML = bunny();
+
+// Floating hearts and sparkles sit behind the letter, never over the words.
+setInterval(() => {
+ if (document.hidden) return;
+ const s = document.createElement("span"), i = Math.random() * 5 | 0;
+ s.textContent = ["♥", "✦", "✿", "★", "♥"][i];
+ const many = $("end").classList.contains("on") ? 2 : 1;
+ s.style.cssText = `left:${Math.random() * 96}%;color:${["#ff8fc2", "#6cc0dc", "#ffb3d1", "#8fd4ea", "#ff6fae"][i]};font-size:${(16 + Math.random() * 20) * many}px;animation-duration:${6 + Math.random() * 5}s`;
+ s.onanimationend = () => s.remove();
+ $("float").append(s);
+}, 450);
+
+start();
+</script>
+</body>
+</html>
